@@ -39,7 +39,7 @@ All data is synthetic. The design follows healthcare security practices such as 
 
 | Area | Services |
 | --- | --- |
-| Infrastructure as code | Terraform (6 modules, 47 resources) |
+| Infrastructure as code | Terraform (5 modules, 47 resources) |
 | Compute | AWS Lambda (Python 3.12) |
 | AI | Amazon Comprehend Medical |
 | Storage | Amazon S3, Amazon DynamoDB |
@@ -195,7 +195,7 @@ aws s3 cp "s3://$(terraform output -raw incoming_bucket)/notes/patient-001/note-
 # Dead-letter queue test (no Comprehend Medical charge)
 aws s3 cp samples/fail/too-long.txt "s3://$(terraform output -raw incoming_bucket)/notes/patient-999/too-long.txt"
 # wait about 5 minutes
-aws sqs receive-message --queue-url (terraform output -raw dlq_url)
+aws sqs receive-message --queue-url "$(terraform output -raw dlq_url)"
 aws logs tail /aws/lambda/clinical-notes-processor --since 30m --filter-pattern "limit"
 
 # Alarms and audit trail
